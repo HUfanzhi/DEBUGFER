@@ -19,6 +19,7 @@
   var writeChain = Promise.resolve();
   var writeSeq = 0;
   var writeWaiters = new Map();
+  var mtu = 23;                        /* 协商成功后由原生层告知 */
   var server = null;
 
   function b64ToBytes(b64) {
@@ -77,10 +78,15 @@
         if (cr) cr();
         break;
       }
+      case 'mtu': {
+        mtu = (m.value > 20) ? m.value : 23;
+        break;
+      }
       case 'disconnected': {
         connected = false;
         notifyTarget = null;
         bufferedNotify = [];
+        mtu = 23;
         disconnectedHandlers.slice().forEach(function (fn) {
           try { fn({}); } catch (e) {}
         });
@@ -118,6 +124,8 @@
     var bytes = (data && data.buffer)
       ? new Uint8Array(data.buffer, data.byteOffset || 0, data.byteLength)
       : new Uint8Array(data);
+    /* 超过 (MTU-3) 的帧无响应写装不下，改用带响应写（长写）保证送达 */
+    if (!withResponse && bytes.length > Math.max(20, mtu - 3)) withResponse = true;
     var b64 = bytesToB64(bytes);
     var seq = String(++writeSeq);
 
