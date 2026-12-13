@@ -182,12 +182,12 @@
 
   /* 遥控万向拨杆 */
   .joycard{display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px 15px 16px}
-  .joy{position:relative;width:min(70vw,270px);aspect-ratio:1;border-radius:50%;flex:none;
+  .joy{position:relative;width:min(70vw,270px);aspect-ratio:1;border-radius:20%;flex:none;
     background:radial-gradient(circle at 50% 42%,#1c232c,#0c1015 72%);
     border:1px solid var(--line);overflow:hidden;
     touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
   .joy.dragging{cursor:grabbing}
-  .joy-ring{position:absolute;inset:12%;border:1px dashed rgba(255,255,255,.10);border-radius:50%}
+  .joy-ring{position:absolute;inset:12%;border:1px dashed rgba(255,255,255,.10);border-radius:22%}
   .joy-axis{position:absolute;background:rgba(255,255,255,.07)}
   .joy-axis.h{left:6%;right:6%;top:50%;height:1px}
   .joy-axis.v{top:6%;bottom:6%;left:50%;width:1px}
@@ -289,7 +289,7 @@
         </svg>
       </div>
       <div>
-        <h1>远程调试器<span class="ver">v1.9</span></h1>
+        <h1>远程调试器<span class="ver">v2.0</span></h1>
         <div class="sub" id="fwline">未连接</div>
       </div>
     </div>
@@ -327,7 +327,7 @@
         <div class="meter"><span>方向</span><b id="mSteer">0%</b></div>
       </div>
       <button class="btn danger" id="btnRelease">结束遥控（交还主控）</button>
-      <p class="tip">进入本页即接管控制；按住圆点拖动，向上前进、向下后退、左右转向，松手自动停车；离开本页自动交还控制权。</p>
+      <p class="tip">进入本页即接管控制；向上前进、向下后退、左右转向，两轴独立，可同时打满油门和方向；松手自动停车，离开本页自动交还控制权。</p>
     </div>
   </section>
 
@@ -705,7 +705,7 @@ function updateRemoteUi() {
 
 function knobPlace(x, y) {
   const rect = el.joy.getBoundingClientRect();
-  const r = Math.max(1, rect.width / 2 - 32);
+  const r = Math.max(1, rect.width / 2 - 40);
   el.knob.style.transform = 'translate(-50%,-50%) translate(' +
     (x * r).toFixed(1) + 'px,' + (-y * r).toFixed(1) + 'px)';
 }
@@ -773,12 +773,13 @@ function joyMove(e) {
   const rect = el.joy.getBoundingClientRect();
   const cx = rect.left + rect.width / 2;
   const cy = rect.top + rect.height / 2;
-  const r = Math.max(1, rect.width / 2 - 32);
+  const r = Math.max(1, rect.width / 2 - 40);
 
+  /* 两轴独立，不再按圆半径归一化：油门打满时方向也能同时打满 */
   let x = (e.clientX - cx) / r;
   let y = (cy - e.clientY) / r;
-  const m = Math.hypot(x, y);
-  if (m > 1) { x /= m; y /= m; }
+  if (x > 1) x = 1; else if (x < -1) x = -1;
+  if (y > 1) y = 1; else if (y < -1) y = -1;
   if (Math.abs(x) < 0.06) x = 0;
   if (Math.abs(y) < 0.06) y = 0;
 
