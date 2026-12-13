@@ -164,6 +164,7 @@
         handlers.delete(fn);
       },
       writeValue: function (data) { return doWrite(uuid, data, false); },
+      writeValueWithoutResponse: function (data) { return doWrite(uuid, data, false); },
       writeValueWithResponse: function (data) { return doWrite(uuid, data, true); }
     };
   }

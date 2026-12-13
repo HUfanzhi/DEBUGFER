@@ -92,7 +92,7 @@
   .btn.ghost:hover{background:var(--card)}
   .btn:disabled{opacity:.42;cursor:not-allowed;box-shadow:none;filter:none}
 
-  .statusbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+  .statusbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
   .chip{display:inline-flex;align-items:center;gap:7px;background:var(--bg-elev);border:1px solid var(--line-soft);
     border-radius:8px;padding:5px 10px;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
   .dot{width:7px;height:7px;border-radius:50%;background:#454e58;flex:none;transition:background .2s}
@@ -102,14 +102,31 @@
   @keyframes pulse{50%{opacity:.3}}
   @keyframes ring{0%{box-shadow:0 0 0 0 rgba(63,208,138,.45)}70%{box-shadow:0 0 0 6px rgba(63,208,138,0)}100%{box-shadow:0 0 0 0 rgba(63,208,138,0)}}
 
-  section{margin-bottom:22px;animation:fadeUp .45s cubic-bezier(.22,1,.36,1) both}
-  section:nth-of-type(2){animation-delay:.06s}
-  section:nth-of-type(3){animation-delay:.12s}
+  /* 二级菜单 */
+  .tabbar{position:sticky;top:0;z-index:8;display:flex;align-items:center;gap:8px;
+    padding:8px 0;margin:0 0 16px;background:rgba(11,13,16,.92);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line-soft)}
+  .tabs{display:flex;gap:8px;overflow-x:auto;flex:1;scrollbar-width:none;padding:2px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:none;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;
+    background:var(--card);border:1px solid var(--line);color:var(--dim);
+    transition:background .18s,border-color .18s,color .18s}
+  .tab .cnt{font-family:var(--mono);font-size:10px;opacity:.8;margin-left:5px}
+  .tab.active{background:var(--acc-soft);border-color:rgba(61,139,253,.5);color:#9cc6ff}
+  .tabref{flex:none;width:34px;height:34px;border-radius:50%;background:var(--card);
+    border:1px solid var(--line);color:var(--dim);font-size:15px;line-height:1;
+    transition:color .18s,border-color .18s}
+  .tabref:hover{color:var(--txt);border-color:#333b44}
+  .tabref:disabled{opacity:.35;cursor:not-allowed}
+
+  .page{margin-bottom:22px;animation:fadeUp .35s cubic-bezier(.22,1,.36,1) both}
   .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 10px}
   .sec-head h2{font-size:13px;margin:0;color:#c3cad2;font-weight:600;letter-spacing:.2px}
   .sec-head h2::before{content:"";display:inline-block;width:3px;height:11px;border-radius:2px;
     background:var(--acc);margin-right:7px;vertical-align:-1px}
   .sec-head .hint{font-family:var(--mono);font-size:11px;color:var(--dim-2)}
+  .sec-head .hint.live{color:var(--ok)}
 
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:10px}
   .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
@@ -163,8 +180,38 @@
   .switch input:checked + .slider:before{transform:translateX(22px);background:#fff}
   .switch input:disabled + .slider{opacity:.5}
 
+  /* 遥控万向拨杆 */
+  .joycard{display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px 15px 16px}
+  .joy{position:relative;width:min(70vw,270px);aspect-ratio:1;border-radius:50%;flex:none;
+    background:radial-gradient(circle at 50% 42%,#1c232c,#0c1015 72%);
+    border:1px solid var(--line);overflow:hidden;
+    touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+  .joy.dragging{cursor:grabbing}
+  .joy-ring{position:absolute;inset:12%;border:1px dashed rgba(255,255,255,.10);border-radius:50%}
+  .joy-axis{position:absolute;background:rgba(255,255,255,.07)}
+  .joy-axis.h{left:6%;right:6%;top:50%;height:1px}
+  .joy-axis.v{top:6%;bottom:6%;left:50%;width:1px}
+  .knob{position:absolute;left:50%;top:50%;width:64px;height:64px;border-radius:50%;
+    transform:translate(-50%,-50%);
+    background:radial-gradient(circle at 35% 30%,#a8cbff,#3d8bfd 62%,#2a62c9);
+    box-shadow:0 8px 22px rgba(61,139,253,.45),0 0 0 6px rgba(61,139,253,.10);
+    transition:transform .14s cubic-bezier(.22,1,.36,1)}
+  .joy.dragging .knob{transition:none}
+  .joytag{position:absolute;font-size:11px;color:var(--dim-2);font-family:var(--mono);pointer-events:none}
+  .joytag.up{top:5px;left:50%;transform:translateX(-50%)}
+  .joytag.down{bottom:5px;left:50%;transform:translateX(-50%)}
+  .joytag.left{left:8px;top:50%;transform:translateY(-50%)}
+  .joytag.right{right:8px;top:50%;transform:translateY(-50%)}
+  .meters{display:flex;gap:10px;width:100%}
+  .meter{flex:1;display:flex;justify-content:space-between;align-items:center;
+    background:var(--bg-elev);border:1px solid var(--line-soft);border-radius:9px;
+    padding:7px 11px;font-size:12px;color:var(--dim)}
+  .meter b{font-family:var(--mono);color:var(--txt);font-variant-numeric:tabular-nums}
+  .tip{font-size:12px;color:var(--dim-2);margin:0;text-align:center;line-height:1.7}
+  #btnRelease{width:100%}
+
   .logbox{background:#090b0e;border:1px solid var(--line-soft);border-radius:10px;
-    padding:12px 13px;height:220px;overflow:auto;font-family:var(--mono);font-size:11.5px;line-height:1.7;
+    padding:12px 13px;height:260px;overflow:auto;font-family:var(--mono);font-size:11.5px;line-height:1.7;
     scrollbar-width:thin;scrollbar-color:#2c333b transparent}
   .logbox::-webkit-scrollbar{width:8px}
   .logbox::-webkit-scrollbar-thumb{background:#2c333b;border-radius:4px}
@@ -242,7 +289,7 @@
         </svg>
       </div>
       <div>
-        <h1>远程调试器<span class="ver">v1.5</span></h1>
+        <h1>远程调试器<span class="ver">v1.7</span></h1>
         <div class="sub" id="fwline">未连接</div>
       </div>
     </div>
@@ -254,21 +301,44 @@
     <span class="chip"><span class="dot" id="dotHost"></span><span id="txtHost">主控未知</span></span>
   </div>
 
-  <section>
+  <nav class="tabbar">
+    <div class="tabs" id="tabs"></div>
+    <button class="tabref" id="btnRescan" title="重新读取主控变量" aria-label="重新读取主控变量">↻</button>
+  </nav>
+
+  <section class="page" data-page="remote" id="pageRemote" hidden>
     <div class="sec-head">
-      <h2>可调变量</h2>
-      <span class="hint" id="varHint">等待主控变量表</span>
+      <h2>遥控</h2>
+      <span class="hint" id="remoteHint">未连接</span>
     </div>
-    <div class="grid" id="vars"></div>
-    <div class="empty" id="varsEmpty">连接后由主控上电时自动发送变量表</div>
-    <div style="display:flex;gap:10px;margin-top:10px">
-      <button class="btn ghost" id="btnRescan" style="flex:1">重新读取主控变量</button>
+    <div class="card joycard">
+      <div class="joy" id="joy">
+        <div class="joy-ring"></div>
+        <div class="joy-axis h"></div>
+        <div class="joy-axis v"></div>
+        <span class="joytag up">前</span>
+        <span class="joytag down">后</span>
+        <span class="joytag left">左</span>
+        <span class="joytag right">右</span>
+        <div class="knob" id="knob"></div>
+      </div>
+      <div class="meters">
+        <div class="meter"><span>油门</span><b id="mThr">0%</b></div>
+        <div class="meter"><span>方向</span><b id="mSteer">0%</b></div>
+      </div>
+      <button class="btn danger" id="btnRelease">结束遥控（交还主控）</button>
+      <p class="tip">进入本页即接管控制；按住圆点拖动，向上前进、向下后退、左右转向，松手自动停车；离开本页自动交还控制权。</p>
     </div>
   </section>
 
-  <section id="devSection" hidden>
+  <section class="page" data-page="empty" id="pageEmpty" hidden>
+    <div class="empty">连接后由主控上电时自动发送变量表</div>
+    <button class="btn ghost" id="btnRescan2" style="width:100%;margin-top:10px">重新读取主控变量</button>
+  </section>
+
+  <section class="page" data-page="dev" id="pageDev" hidden>
     <div class="sec-head">
-      <h2>开发者模式</h2>
+      <h2>开发者</h2>
       <span class="hint">启动设置 / 烧录</span>
     </div>
     <div class="card devcard" style="margin-bottom:10px">
@@ -293,23 +363,26 @@
     </div>
   </section>
 
-  <section>
+  <section class="page" data-page="log" id="pageLog" hidden>
     <div class="sec-head">
       <h2>通信日志</h2>
       <span class="hint" id="logHint">0 条</span>
     </div>
     <div class="logbox" id="log"></div>
+    <details style="margin-top:12px">
+      <summary>使用说明 / 常见问题</summary>
+      <div class="body">
+        <p><b>1. 浏览器</b>：需要 Chrome / Edge（桌面版或安卓版）。iPhone 的 Safari 不支持 Web Bluetooth。</p>
+        <p><b>2. 电脑蓝牙</b>：Windows 需开启蓝牙并安装好适配器驱动；连接前不要先配对（由网页直接连接）。</p>
+        <p><b>3. 变量不出现</b>：确认主控已通过串口发来变量声明；点右上角 ↻ 会向主控请求重发。</p>
+        <p><b>4. 参数分组</b>：主控变量表里填的分组名决定二级菜单，同组变量放在同一个菜单里。</p>
+        <p><b>5. 值以主控为准</b>：手机改值会立即下发到主控；主控不会周期性上报覆盖。实时运行数据请用无线串口查看。</p>
+        <p><b>6. 遥控</b>：手机接管期间主控按遥控值驱动；松手即停车，切走页面或蓝牙断开自动交还控制权。</p>
+      </div>
+    </details>
   </section>
 
-  <details>
-    <summary>使用说明 / 常见问题</summary>
-    <div class="body">
-      <p><b>1. 浏览器</b>：需要 Chrome / Edge（桌面版或安卓版）。iPhone 的 Safari 不支持 Web Bluetooth。</p>
-      <p><b>2. 电脑蓝牙</b>：Windows 需开启蓝牙并安装好适配器驱动；连接前不要先配对（由网页直接连接）。</p>
-      <p><b>3. 变量不出现</b>：确认主控已通过串口发来变量声明；点“重新读取主控变量”会向主控请求重发。</p>
-      <p><b>4. 值以主控为准</b>：手机改值会立即下发到主控；主控不会周期性上报覆盖。实时运行数据请用无线串口查看。</p>
-    </div>
-  </details>
+  <div id="groupPages"></div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -327,8 +400,11 @@ const el = {
   connect: $('connectBtn'), fwline: $('fwline'),
   dotBle: $('dotBle'), txtBle: $('txtBle'),
   dotHost: $('dotHost'), txtHost: $('txtHost'),
-  vars: $('vars'), varsEmpty: $('varsEmpty'), varHint: $('varHint'),
+  tabs: $('tabs'), groupPages: $('groupPages'),
+  pageEmpty: $('pageEmpty'), pageDev: $('pageDev'),
   log: $('log'), logHint: $('logHint'),
+  remoteHint: $('remoteHint'), joy: $('joy'), knob: $('knob'),
+  mThr: $('mThr'), mSteer: $('mSteer'),
 };
 
 let device = null, server = null, svc = null, dataCh = null, ctrlCh = null;
@@ -341,6 +417,15 @@ let devTapCount = 0, devTapTimer = null, devUnlocked = false;
 let dlMode = false, dlHolding = false, dlHoldStart = 0, dlHoldRAF = 0;
 let bootBgm = true, bootBgmSaving = false;
 let schemaRetries = 0;
+
+/* 二级菜单与分组 */
+let varGroups = new Map();     // 分组名 -> {page, grid, count}
+let curPage = 'log';
+
+/* 遥控 */
+let remoteOn = false;
+let remoteBusy = false, remoteDirty = null;
+const joyState = { active: false, x: 0, y: 0, last: 0, timer: 0 };
 
 /* ---------------- 小工具 ---------------- */
 function toast(msg, ms = 1800) {
@@ -385,6 +470,99 @@ function fillRange(range, v) {
   const min = Number(range.min), max = Number(range.max);
   const p = max > min ? Math.min(100, Math.max(0, (Number(v) - min) / (max - min) * 100)) : 0;
   range.style.setProperty('--p', p + '%');
+}
+
+/* ---------------- 二级菜单 ---------------- */
+function rebuildTabs() {
+  const keep = el.tabs.scrollLeft;
+  el.tabs.innerHTML = '';
+
+  const items = [{ target: 'log', label: '日志' }];
+  if (varGroups.size === 0) {
+    items.push({ target: 'empty', label: '调参' });
+  } else {
+    for (const [name, g] of varGroups) {
+      items.push({ target: 'g:' + name, label: name, count: g.count });
+    }
+  }
+  items.push({ target: 'remote', label: '遥控' });
+  if (devUnlocked) items.push({ target: 'dev', label: '开发者' });
+
+  for (const it of items) {
+    const b = document.createElement('button');
+    b.className = 'tab';
+    b.dataset.target = it.target;
+    b.textContent = it.label;
+    if (it.count !== undefined) {
+      const c = document.createElement('span');
+      c.className = 'cnt';
+      c.textContent = it.count;
+      b.appendChild(c);
+    }
+    b.addEventListener('click', () => showPage(it.target));
+    el.tabs.appendChild(b);
+  }
+  el.tabs.scrollLeft = keep;
+
+  let target = curPage;
+  if (!items.some(i => i.target === target)) {
+    if (varGroups.size > 0) {
+      target = 'g:' + varGroups.keys().next().value;
+    } else {
+      target = 'empty';
+    }
+  }
+  showPage(target);
+}
+
+function showPage(target) {
+  const prev = curPage;
+  if (prev === 'remote' && target !== 'remote') remoteRelease();
+  curPage = target;
+  document.querySelectorAll('.page').forEach(p => {
+    p.hidden = p.dataset.page !== target;
+  });
+  document.querySelectorAll('.tab').forEach(t => {
+    t.classList.toggle('active', t.dataset.target === target);
+  });
+  /* 进入遥控菜单就发接管标志；离开时清空，车自动回到自动控制 */
+  if (target === 'remote' && prev !== 'remote') remoteTakeover();
+  updateRemoteUi();
+}
+
+function groupPage(name) {
+  let g = varGroups.get(name);
+  if (g) return { g, isNew: false };
+
+  const page = document.createElement('section');
+  page.className = 'page';
+  page.dataset.page = 'g:' + name;
+  page.hidden = true;
+  const grid = document.createElement('div');
+  grid.className = 'grid';
+  page.appendChild(grid);
+  el.groupPages.appendChild(page);
+
+  g = { page, grid, count: 0 };
+  varGroups.set(name, g);
+  return { g, isNew: true };
+}
+
+function updateGroupCount(name) {
+  const g = varGroups.get(name);
+  if (!g) return;
+  for (const t of el.tabs.children) {
+    if (t.dataset.target === 'g:' + name) {
+      const c = t.querySelector('.cnt');
+      if (c) c.textContent = g.count;
+      return;
+    }
+  }
+}
+
+function clearGroups() {
+  varGroups.forEach(g => g.page.remove());
+  varGroups.clear();
 }
 
 /* ---------------- 蓝牙 ---------------- */
@@ -464,13 +642,18 @@ function setConnected(v) {
   el.txtBle.textContent = v ? '蓝牙已连接' : '蓝牙未连接';
   document.querySelector('header').classList.toggle('linked', v);
   $('btnRescan').disabled = !v;
+  $('btnRescan2').disabled = !v;
   if (!v) {
     bootBgmSaving = false;
     el.dotHost.className = 'dot';
     el.txtHost.textContent = '主控未知';
+    remoteRelease();
   }
+  /* 连接时如果正停在遥控菜单，补发接管标志 */
+  if (v && curPage === 'remote') remoteTakeover();
   updateBootBgmUi();
   updateDlUi();
+  updateRemoteUi();
 }
 
 async function disconnect() {
@@ -485,23 +668,170 @@ function onDisconnected() {
   toast('蓝牙已断开');
 }
 
-async function send(obj) {
+async function send(obj, opts) {
+  opts = opts || {};
   if (!connected || !ctrlCh) return false;
   const data = new TextEncoder().encode(JSON.stringify(obj));
   try {
-    if (ctrlCh.writeValueWithResponse) {
+    if (opts.fast && ctrlCh.writeValueWithoutResponse) {
+      await ctrlCh.writeValueWithoutResponse(data);
+    } else if (ctrlCh.writeValueWithResponse) {
       await ctrlCh.writeValueWithResponse(data);
     } else {
       await ctrlCh.writeValue(data);
     }
     return true;
   } catch (e) {
-    log('err', '指令发送失败，请检查连接');
+    /* 个别机型不支持无响应写入，退回带响应写一次 */
+    if (opts.fast && ctrlCh.writeValueWithResponse) {
+      try {
+        await ctrlCh.writeValueWithResponse(data);
+        return true;
+      } catch (e2) {}
+    }
+    if (!opts.silent) log('err', '指令发送失败，请检查连接');
     return false;
   }
 }
 
-/* 通知分片重组：第 1 字节 bit7=首片 bit6=末片 低 6 位序号（每片递增） */
+/* ---------------- 遥控 ---------------- */
+function updateRemoteUi() {
+  el.remoteHint.textContent = !connected ? '未连接' : (remoteOn ? '遥控接管中' : '主控自动控制');
+  el.remoteHint.classList.toggle('live', connected && remoteOn);
+  const btn = $('btnRelease');
+  btn.disabled = !connected;
+  btn.textContent = remoteOn ? '结束遥控（交还主控）' : '开始遥控（接管控制）';
+}
+
+function knobPlace(x, y) {
+  const rect = el.joy.getBoundingClientRect();
+  const r = Math.max(1, rect.width / 2 - 32);
+  el.knob.style.transform = 'translate(-50%,-50%) translate(' +
+    (x * r).toFixed(1) + 'px,' + (-y * r).toFixed(1) + 'px)';
+}
+
+function resetRemote() {
+  joyState.active = false;
+  joyState.x = 0;
+  joyState.y = 0;
+  if (joyState.timer) { clearTimeout(joyState.timer); joyState.timer = 0; }
+  el.joy.classList.remove('dragging');
+  knobPlace(0, 0);
+  el.mThr.textContent = '0%';
+  el.mSteer.textContent = '0%';
+}
+
+/* 遥控帧按顺序发，发不赢时只保留最新一帧，避免队列堆积导致延迟 */
+function queueRemote(on, x, y) {
+  remoteDirty = { on: on ? 1 : 0, x: Math.round(x * 1000), y: Math.round(y * 1000) };
+  pumpRemote();
+}
+
+async function pumpRemote() {
+  if (remoteBusy || !remoteDirty) return;
+  const f = remoteDirty;
+  remoteDirty = null;
+  remoteBusy = true;
+  await send({ t: 'remote', on: f.on, x: f.x, y: f.y }, { fast: true, silent: true });
+  remoteBusy = false;
+  if (remoteDirty) pumpRemote();
+}
+
+function remoteTakeover() {
+  if (!connected || remoteOn) return;
+  remoteOn = true;
+  queueRemote(1, 0, 0);
+  updateRemoteUi();
+  log('sys', '遥控已接管');
+}
+
+function remoteRelease() {
+  const was = remoteOn;
+  remoteOn = false;
+  resetRemote();
+  if (was) queueRemote(0, 0, 0);
+  updateRemoteUi();
+}
+
+function joyDown(e) {
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  if (!connected) { toast('请先连接蓝牙'); return; }
+  e.preventDefault();
+  joyState.active = true;
+  el.joy.classList.add('dragging');
+  try { el.joy.setPointerCapture(e.pointerId); } catch (err) {}
+  if (!remoteOn) {
+    remoteTakeover();
+  }
+  joyMove(e);
+}
+
+function joyMove(e) {
+  if (!joyState.active) return;
+  e.preventDefault();
+
+  const rect = el.joy.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  const r = Math.max(1, rect.width / 2 - 32);
+
+  let x = (e.clientX - cx) / r;
+  let y = (cy - e.clientY) / r;
+  const m = Math.hypot(x, y);
+  if (m > 1) { x /= m; y /= m; }
+  if (Math.abs(x) < 0.06) x = 0;
+  if (Math.abs(y) < 0.06) y = 0;
+
+  joyState.x = x;
+  joyState.y = y;
+  knobPlace(x, y);
+  el.mThr.textContent = Math.round(y * 100) + '%';
+  el.mSteer.textContent = Math.round(x * 100) + '%';
+
+  const now = performance.now();
+  if (now - joyState.last >= 50) {
+    joyState.last = now;
+    queueRemote(1, x, y);
+  } else if (!joyState.timer) {
+    joyState.timer = setTimeout(() => {
+      joyState.timer = 0;
+      if (!joyState.active) return;
+      joyState.last = performance.now();
+      queueRemote(1, joyState.x, joyState.y);
+    }, 50 - (now - joyState.last));
+  }
+}
+
+function joyUp(e) {
+  if (!joyState.active) return;
+  e.preventDefault();
+  resetRemote();
+  if (remoteOn) queueRemote(1, 0, 0);
+}
+
+el.joy.addEventListener('pointerdown', joyDown);
+el.joy.addEventListener('pointermove', joyMove);
+el.joy.addEventListener('pointerup', joyUp);
+el.joy.addEventListener('pointercancel', joyUp);
+el.joy.addEventListener('lostpointercapture', joyUp);
+el.joy.addEventListener('contextmenu', ev => ev.preventDefault());
+$('btnRelease').addEventListener('click', () => {
+  if (!connected) return;
+  if (remoteOn) {
+    remoteRelease();
+    toast('已交还主控控制');
+  } else {
+    remoteTakeover();
+    toast('已接管控制，拖动圆点开始行驶');
+  }
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) remoteRelease();
+});
+window.addEventListener('pagehide', remoteRelease);
+
+/* ---------------- 通知分片重组：第 1 字节 bit7=首片 bit6=末片 低 6 位序号 ---------------- */
 let rxBuf = null, rxNext = -1;
 function onNotify(ev) {
   const dv = ev.target.value;
@@ -538,21 +868,19 @@ function handleMsg(m) {
     case 'hello':
       el.fwline.textContent = '固件 ' + m.fw + ' · 协议 v' + m.proto;
       log('sys', '正在接收变量列表…');
-      /* 每次整表下发都以 hello 开头，先清空旧卡片 */
+      /* 每次整表下发都以 hello 开头，先清空旧卡片和旧分组 */
       vars.clear();
       controls.clear();
-      el.vars.innerHTML = '';
-      el.varsEmpty.style.display = (m.n === 0) ? 'block' : 'none';
+      clearGroups();
+      rebuildTabs();
       if (m.n === 0) {
-        el.varsEmpty.textContent = '主控尚未发送变量表，请点下方“重新读取主控变量”';
+        el.pageEmpty.firstElementChild.textContent = '主控尚未发送变量表，请点下方“重新读取主控变量”';
       }
       break;
 
     case 'var':
       vars.set(m.id, m);
       renderVar(m);
-      el.varsEmpty.style.display = 'none';
-      el.varHint.textContent = vars.size + ' 个变量';
       break;
 
     case 'end':
@@ -563,14 +891,14 @@ function handleMsg(m) {
         break;
       }
       if (vars.size !== m.n) {
-        log('err', '变量列表仍不完整，请点“重新读取主控变量”');
-        el.varHint.textContent = '变量表不完整，请重新读取';
+        log('err', '变量列表仍不完整，请点右上角 ↻ 重新读取');
         break;
       }
       schemaRetries = 0;
       log('sys', '变量列表已更新，共 ' + m.n + ' 个');
-      el.varHint.textContent = m.n + ' 个变量';
-      if (m.n === 0) el.varsEmpty.style.display = 'block';
+      if (m.n === 0) {
+        el.pageEmpty.firstElementChild.textContent = '主控尚未发送变量表，请点下方“重新读取主控变量”';
+      }
       break;
 
     case 'val':
@@ -585,6 +913,13 @@ function handleMsg(m) {
 
     case 'st':
       updateStatus(m);
+      break;
+
+    case 'remote':
+      if (remoteOn && !m.on) log('sys', '遥控已交还主控');
+      remoteOn = !!m.on;
+      if (!remoteOn) resetRemote();
+      updateRemoteUi();
       break;
 
     case 'bootbgm':
@@ -639,6 +974,9 @@ function renderVar(m) {
     applyValue(m.id, m.val, 'm', true);
     return;
   }
+
+  const groupName = (m.g && String(m.g).trim()) ? String(m.g).trim() : '其他';
+  const gp = groupPage(groupName);
 
   const card = document.createElement('div');
   card.className = 'card';
@@ -751,9 +1089,12 @@ function renderVar(m) {
   meta.appendChild(rangeTxt); meta.appendChild(idTxt);
   card.appendChild(meta);
 
-  el.vars.appendChild(card);
-  card.style.animationDelay = Math.min(controls.size, 12) * 28 + 'ms';
+  gp.g.grid.appendChild(card);
+  card.style.animationDelay = Math.min(gp.g.count, 12) * 28 + 'ms';
+  gp.g.count++;
   controls.set(m.id, ctrl);
+  if (gp.isNew) rebuildTabs();
+  else updateGroupCount(groupName);
   applyValue(m.id, m.val, 'm', true);
 }
 
@@ -812,12 +1153,17 @@ function applyValue(id, v, src, force) {
   if (c.check) c.check.checked = !!v;
 }
 
-/* ---------------- 调参与开发者配置 ---------------- */
+/* ---------------- 连接与开发者配置 ---------------- */
 el.connect.addEventListener('click', () => {
   if (connected) disconnect(); else connect();
 });
 
-$('btnRescan').addEventListener('click', () => { schemaRetries = 0; send({ t: 'rescan' }); });
+function rescan() {
+  schemaRetries = 0;
+  send({ t: 'rescan' });
+}
+$('btnRescan').addEventListener('click', rescan);
+$('btnRescan2').addEventListener('click', rescan);
 
 function updateBootBgmUi() {
   const cb = $('bootBgm');
@@ -858,7 +1204,8 @@ el.fwline.addEventListener('click', () => {
   if (devTapCount >= 7) {
     devUnlocked = true;
     devTapCount = 0;
-    $('devSection').hidden = false;
+    rebuildTabs();
+    showPage('dev');
     updateDlUi();
   }
 });
@@ -908,6 +1255,7 @@ $('btnDlMode').addEventListener('contextmenu', ev => ev.preventDefault());
 
 /* 初始化状态 */
 setConnected(false);
+setTimeout(rebuildTabs, 0);
 log('sys', '等待连接设备');
 if (!navigator.bluetooth) {
   log('err', '当前环境不支持蓝牙连接，请用 Chrome / Edge');
