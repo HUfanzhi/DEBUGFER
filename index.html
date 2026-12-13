@@ -182,12 +182,12 @@
 
   /* 遥控万向拨杆 */
   .joycard{display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px 15px 16px}
-  .joy{position:relative;width:min(70vw,270px);aspect-ratio:1;border-radius:20%;flex:none;
+  .joy{position:relative;width:min(78vw,300px);aspect-ratio:1;border-radius:18%;flex:none;
     background:radial-gradient(circle at 50% 42%,#1c232c,#0c1015 72%);
     border:1px solid var(--line);overflow:hidden;
     touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
   .joy.dragging{cursor:grabbing}
-  .joy-ring{position:absolute;inset:12%;border:1px dashed rgba(255,255,255,.10);border-radius:22%}
+  .joy-ring{position:absolute;inset:8%;border:1px dashed rgba(255,255,255,.10);border-radius:14%}
   .joy-axis{position:absolute;background:rgba(255,255,255,.07)}
   .joy-axis.h{left:6%;right:6%;top:50%;height:1px}
   .joy-axis.v{top:6%;bottom:6%;left:50%;width:1px}
@@ -289,7 +289,7 @@
         </svg>
       </div>
       <div>
-        <h1>远程调试器<span class="ver">v2.0</span></h1>
+        <h1>远程调试器<span class="ver">v2.1</span></h1>
         <div class="sub" id="fwline">未连接</div>
       </div>
     </div>
@@ -327,7 +327,7 @@
         <div class="meter"><span>方向</span><b id="mSteer">0%</b></div>
       </div>
       <button class="btn danger" id="btnRelease">结束遥控（交还主控）</button>
-      <p class="tip">进入本页即接管控制；向上前进、向下后退、左右转向，两轴独立，可同时打满油门和方向；松手自动停车，离开本页自动交还控制权。</p>
+      <p class="tip">进入本页即接管控制；拖到左上/右上角 = 满油门 + 满方向（如左上角就是全速左转），上下只管油门、左右只管方向，两轴互不影响；松手停车，离开本页自动交还。</p>
     </div>
   </section>
 
